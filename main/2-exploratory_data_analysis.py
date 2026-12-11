@@ -179,5 +179,27 @@ print(df.groupby('payment_type')['wait_minutes'].mean())
 # Payment type exhibits a weaker apparent relationship with customer wait times than hour of day or items_count.
 # Based on these exploratory findings, payment_type was excluded from the initial predictive model.
 
+
+# ------------------------------------ CONCLUSIONS ------------------------------------
+
+# RESEARCH QUESTION 1:
+# When does each coffee shop experience the highest customer demand by hour and month?
+
+# All six coffee shops experience peak customer demand during the morning, specifically at 8 AM or 9 AM.
+
+# Monthly demand patterns vary across store locations, demonstrating differences in customer traffic throughout the year.
+
+
+# RESEARCH QUESTION 2:
+# How are order timing, order size, and payment method associated with customer wait times?
+
+# Customer wait times are generally longest during peak morning hours and increase as the number of items in an order increases.
+
+# Payment type exhibits a relatively weak apparent relationship with customer wait times.
+
+# Based on these exploratory findings, hour of day, month of year, and items_count were selected as predictors for the Random Forest regression model.
+
+# The predictive modeling stage evaluates the usefulness of these features in estimating customer wait times.
+
 print("Exploratory data analysis complete.")
 print("All five figures saved to the figures directory.")

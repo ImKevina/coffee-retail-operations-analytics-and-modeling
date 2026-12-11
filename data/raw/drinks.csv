@@ -1,0 +1,19 @@
+drink_id,drink_name,category,base_price,is_seasonal
+D01,Drip Coffee,Coffee ,2.75,False
+D02,Americano,Coffee,3.25,False
+D03,Latte,Coffee,4.5,False
+D04,Cappuccino,Coffee ,4.25,False
+D05,Mocha,Coffee,4.95,False
+D06,Flat White,Coffee,4.5,False
+D07,Cold Brew,Coffee,4.25,False
+D08,Espresso,Coffee,2.75,False
+D09,Chai Latte,Tea ,4.5,False
+D10,Green Tea,Tea,3.0,False
+D11,Matcha Latte,Tea,4.95,False
+D12,Earl Grey,Tea,3.0,False
+D13,Maple Latte,Seasonal ,5.25,True
+D14,Peppermint Mocha,Seasonal,5.45,True
+D15,Lavender Latte, seasonal,5.25,True
+D16,Hot Chocolate,Other,3.75,False
+D17,Lemonade, other,3.5,False
+D18,Berry Smoothie,Other ,5.5,False

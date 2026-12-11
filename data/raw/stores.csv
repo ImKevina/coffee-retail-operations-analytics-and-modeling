@@ -1,0 +1,7 @@
+store_id,store_name,street,zip,seats,sq_ft,has_drive_thru,near_campus
+S01,Daily Grind Corner,1501 University Ave,22903,40,1450,False,True
+S02,Daily Grind Library,160 McCormick Rd,22904,30,1100,False,True
+S03,Daily Grind Barracks,1117 Emmet St,22903,35,1800,True,False
+S04,Daily Grind Downtown,112 Main St,22902,50,2200,False,False
+S05,Daily Grind Pantops,1900 Richmond Rd,22911,25,1600,True,False
+S06,Daily Grind Jefferson Park,401 Jefferson Park Ave,22903,20,950,False,True

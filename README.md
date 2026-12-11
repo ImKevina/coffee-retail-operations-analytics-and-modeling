@@ -118,6 +118,78 @@ Payment method shows a weak apparent relationship with wait times in the explora
 
 The Random Forest model provides an initial estimate of customer wait times, achieving a test R² of approximately 0.41 and an MAE of 0.99 minutes.
 
+## Business Implications
+
+The findings suggest several potential applications in retail operations:
+
+- **Workforce planning:** Investigate whether adjusting staffing during the morning rush could reduce customer wait times.
+- **Demand planning:** Use location-specific hourly and monthly order patterns to inform scheduling and resource allocation.
+- **Customer experience:** Explore providing customers with estimated wait times based on order size, timing, and operating conditions.
+
+These are proposed applications, not measured operational improvements. No staffing intervention or live deployment was conducted.
+
+## Limitations
+
+### Data Preparation
+
+- The dataset represents a fictional coffee chain, limiting the generalizability of the findings to real-world operations.
+- Orders exceeding the documented 20-minute wait-time maximum were excluded. This also removes those transactions from the demand analysis.
+- The dataset covers only one year, so recurring year-to-year seasonal patterns cannot be established.
+
+### Exploratory Data Analysis
+
+- Order counts measure recorded transactions rather than the total number of customers visiting a store or unmet demand.
+- Monthly order totals are not normalized by the number of days or actual operating hours.
+- Orders containing five or six items are rare, making their estimated wait-time patterns less reliable.
+- Exploratory associations do not establish causation.
+
+### Predictive Modeling
+
+- The model explains approximately 41% of the variation in test-set wait times, leaving substantial variation unexplained.
+- Staffing levels, current queue lengths, and employee preparation efficiency are not recorded in the dataset.
+- Feature selection was informed by exploratory analysis of the full dataset, and evaluation relied on a single randomized train/test split. The reported metrics are therefore an initial estimate rather than fully independent evidence of future predictive performance.
+- Payment method was excluded based on EDA, not a controlled comparison of predictive performance.
+- Impurity-based feature importance describes the fitted model; it does not establish causal effects or the individual share of variance explained by each predictor.
+- No simple baseline or alternative regression model was evaluated in the current implementation.
+
+## Future Work
+
+### 1. Improve Data Preparation
+
+- Add systematic validation of timestamps, join keys, duplicate records, and missing values.
+- Maintain a separate demand-analysis dataset that preserves otherwise valid transactions with invalid wait-time values, while excluding those values from wait-time modeling.
+- Automate the creation of required output directories and document the tested Python and library versions.
+
+### 2. Expand Exploratory Analysis
+
+- Compare average orders per day and, if operating-hour data are available, orders per operating hour to improve comparisons across time periods.
+- Investigate demand and wait-time patterns by store, weekday, weekend, and drink category.
+- Examine sample sizes and wait-time variability alongside averages, including median and upper-percentile wait times.
+
+### 3. Strengthen Model Evaluation
+
+- Establish a baseline that predicts the median wait time of the training data and compare its test MAE with the Random Forest model.
+- Use chronological training, validation, and testing splits to simulate predictions on future transactions. Reserve the final test period until model development is complete.
+- Compare Random Forest with Linear Regression and Gradient Boosting using consistent evaluation metrics.
+- Tune hyperparameters on training and validation data to investigate improvements in predictive performance and generalization.
+
+### 4. Expand Feature Engineering and Error Analysis
+
+- Evaluate additional features such as store location, drink category, day of week, and recent order volume. Calculate recent order volume using only information available before the order being predicted.
+- Compare models with and without payment method and other candidate features, and investigate permutation importance on validation data.
+- Examine prediction errors by store, hour, and order size to identify conditions in which the model underperforms.
+- Incorporate staffing levels, queue lengths, and other operational variables if reliable data become available.
+
+### 5. Develop a Practical Business Application
+
+After improving and validating the model, develop an interactive dashboard for monitoring demand, comparing store performance, and estimating customer wait times. Evaluate the system with real transactional data before making operational recommendations or deploying predictions to customers.
+
+### Long-Term Objective
+
+Extend the current exploratory and predictive analytics pipeline into a retail operations decision-support system that can inform workforce planning, resource allocation, and customer wait-time estimates.
+
+All improvements in this section are proposed future work and have not been implemented in the current project.
+
 ## Technology Stack
 
 - **Python** — pipeline implementation

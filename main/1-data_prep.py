@@ -196,19 +196,32 @@ print(orders_stores_drinks.isna().sum())
 orders_stores_drinks.to_csv('data/processed/clean.csv', index=False)
 
 # ------------------------------------ CONCLUSIONS ------------------------------------
-
 # The original orders dataset contained 15,200 records before data cleaning and integration.
-
 # A total of 200 duplicate records and 80 orders with invalid wait times were removed during data cleaning.
-
 # Inconsistent formatting, capitalization, categorical labels, store identifiers, and timestamp formats were standardized across the datasets.
-
 # Missing values in food_item were preserved because they represent orders that did not include food.
-
 # The cleaned orders dataset was successfully merged with the stores and drinks datasets using store_id and drink_id as the corresponding join keys.
-
 # The final dataset contains 14,920 rows and 23 columns, retaining approximately 98.2% of the original order records.
-
 # The cleaned and integrated dataset provides the foundation for exploratory data analysis and predictive modeling.
+
+# ------------------------------------ LIMITATIONS ------------------------------------
+# The dataset represents a fictional coffee chain, meaning that the findings may not generalize to real businesses.
+# Removing orders with invalid wait times also removes those transactions from the customer demand analysis.
+# The dataset covers only one year of transactions, preventing comparisons of year-to-year demand patterns.
+
+
+# ------------------------------------ FUTURE WORK ------------------------------------
+# 1. Improve Data Validation
+# Implement additional validation checks to identify unexpected values, inconsistent data types, missing identifiers, and unmatched records during merging.
+
+# 2. Separate Analytical Datasets
+# Create separate datasets for customer demand analysis and wait time prediction.
+# Otherwise valid transactions with invalid wait times could still contribute to the customer demand analysis without affecting the predictive model.
+
+# 3. Automate the Data Preparation Pipeline
+# Automate additional aspects of data preparation, including the creation of required output directories and reporting of data quality issues.
+
+# 4. Expand Data Collection
+# Incorporate additional years of transactional data to investigate long-term trends and determine whether seasonal demand patterns remain consistent over time.
 
 print("Cleaned dataset saved successfully.")

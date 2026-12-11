@@ -181,25 +181,58 @@ print(df.groupby('payment_type')['wait_minutes'].mean())
 
 
 # ------------------------------------ CONCLUSIONS ------------------------------------
-
 # RESEARCH QUESTION 1:
 # When does each coffee shop experience the highest customer demand by hour and month?
-
 # All six coffee shops experience peak customer demand during the morning, specifically at 8 AM or 9 AM.
-
 # Monthly demand patterns vary across store locations, demonstrating differences in customer traffic throughout the year.
-
 
 # RESEARCH QUESTION 2:
 # How are order timing, order size, and payment method associated with customer wait times?
-
 # Customer wait times are generally longest during peak morning hours and increase as the number of items in an order increases.
-
 # Payment type exhibits a relatively weak apparent relationship with customer wait times.
-
 # Based on these exploratory findings, hour of day, month of year, and items_count were selected as predictors for the Random Forest regression model.
-
 # The predictive modeling stage evaluates the usefulness of these features in estimating customer wait times.
+
+
+# ------------------------------------ LIMITATIONS ------------------------------------
+# Monthly order counts do not account for differences in the number of days or operating hours in each month.
+# Orders containing five or six items have relatively few observations, making their estimated wait time patterns less reliable.
+# Transaction counts represent completed or recorded orders rather than the total number of customers visiting each location.
+# The dataset covers a single year, so recurring seasonal demand patterns cannot be established.
+# Relationships identified through exploratory data analysis do not establish causation.
+
+
+# ------------------------------------ FUTURE WORK ------------------------------------
+# 1. Normalize Customer Demand
+# Calculate average daily order volume to account for differences in the number of days per month.
+# If operating-hour data are available, calculate orders per operating hour to improve comparisons between store locations.
+
+
+# 2. Expand Temporal Analysis
+# Investigate customer demand and wait time patterns across individual days of the week.
+# Compare weekday and weekend traffic to identify additional patterns in customer behavior.
+
+
+# 3. Expand Store-Level Analysis
+# Investigate differences in customer wait times across individual store locations.
+# Examine whether store size, seating capacity, and other store characteristics are associated with differences in demand and service times.
+
+
+# 4. Investigate Drink Characteristics
+# Examine relationships between drink category, order composition, and customer wait times.
+# Investigate whether certain types of orders are associated with longer preparation times.
+
+
+# 5. Expand Statistical Analysis
+# Examine median wait times, upper-percentile wait times, variability, and sample sizes alongside average wait times.
+# Conduct additional statistical analysis to better understand the relationships identified during EDA.
+
+
+# 6. Develop Interactive Visualizations
+# Develop an interactive dashboard that allows users to filter customer demand and wait time patterns by store, hour, month, and order characteristics.
+# This would make the exploratory findings more accessible to business decision-makers.
+
+
 
 print("Exploratory data analysis complete.")
 print("All five figures saved to the figures directory.")

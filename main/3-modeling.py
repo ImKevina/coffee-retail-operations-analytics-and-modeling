@@ -85,5 +85,36 @@ print("Items Count Importance:")
 print(feature_importance['items_count'])
 
 
+# ------------------------------------ CONCLUSIONS ------------------------------------
+
+# MODEL PERFORMANCE:
+# The Random Forest regression model achieved an R^2 of approximately 0.41, indicating that the model explains approximately 41% of the variation in customer wait times on the test dataset.
+# The model achieved a mean absolute error (MAE) of approximately 0.99 minutes.
+# This indicates that predicted customer wait times differed from actual wait times by approximately 59 seconds on average in absolute terms.
+
+
+# FEATURE IMPORTANCE:
+# Hour of day and items_count account for the majority of the total feature importance in the Random Forest model.
+# Hour of day has the highest aggregated feature importance, followed by items_count.
+# Month of year has considerably lower feature importance compared to the other selected predictors.
+# These results support the exploratory findings that customer wait times are associated with order timing and the number of items purchased.
+
+
+# RESEARCH QUESTION:
+# How are order timing, order size, and payment method associated with customer wait times, and how accurately can those wait times be predicted?
+# - Based on the exploratory analysis and predictive modeling results, hour of day and items_count are the strongest predictors of customer wait times among the features included in the model.
+# - Month of year provides comparatively little predictive importance within the fitted model.
+# - Payment type demonstrated a weak apparent association with customer wait times during exploratory analysis and was therefore excluded from the regression model.
+# - Its predictive contribution was not directly evaluated by the Random Forest model.
+
+
+# OVERALL PROJECT CONCLUSION:
+# The project successfully integrates data preparation, exploratory data analysis, and predictive modeling into an end-to-end data science pipeline.
+# The analysis identifies hourly and monthly customer demand patterns across six coffee shop locations.
+# The Random Forest model provides an initial approach to estimating customer wait times using historical transactional data and order characteristics.
+# Together, the exploratory and predictive analyses demonstrate how transactional data can be used to better understand retail customer demand and service efficiency.
+
+
+
 print("Predictive modeling complete.")
 

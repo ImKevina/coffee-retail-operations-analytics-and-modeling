@@ -195,4 +195,20 @@ print(orders_stores_drinks.isna().sum())
 
 orders_stores_drinks.to_csv('data/processed/clean.csv', index=False)
 
+# ------------------------------------ CONCLUSIONS ------------------------------------
+
+# The original orders dataset contained 15,200 records before data cleaning and integration.
+
+# A total of 200 duplicate records and 80 orders with invalid wait times were removed during data cleaning.
+
+# Inconsistent formatting, capitalization, categorical labels, store identifiers, and timestamp formats were standardized across the datasets.
+
+# Missing values in food_item were preserved because they represent orders that did not include food.
+
+# The cleaned orders dataset was successfully merged with the stores and drinks datasets using store_id and drink_id as the corresponding join keys.
+
+# The final dataset contains 14,920 rows and 23 columns, retaining approximately 98.2% of the original order records.
+
+# The cleaned and integrated dataset provides the foundation for exploratory data analysis and predictive modeling.
+
 print("Cleaned dataset saved successfully.")

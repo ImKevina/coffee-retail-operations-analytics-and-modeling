@@ -51,6 +51,11 @@ plt.close()
 print("Busiest Hour by Store:")
 print(hourly_orders.sort_values('order_count', ascending=False).groupby('store_name').head(1))
 
+# INSIGHTS:
+# All six stores experience their highest customer demand during the morning hours.
+# Five of the six stores experience peak demand at 8 AM, while Jefferson Park experiences peak demand at 9 AM.
+# Customer traffic generally declines throughout the day.
+
 
 
 ### Plot 2 - Number of orders by month for each store
@@ -75,6 +80,11 @@ ax.set_ylabel("Number of Orders")
 plt.tight_layout()
 plt.savefig('figures/orders_by_month.png', dpi=300, bbox_inches='tight')
 plt.close()
+
+# INSIGHTS:
+# Peak months vary across the six store locations, demonstrating location-specific demand patterns.
+# Several stores experience lower customer demand during the summer months.
+# Downtown recorded the highest overall customer demand, with a total of 3,562 orders in the cleaned dataset.
 
 
 
@@ -107,6 +117,12 @@ plt.tight_layout()
 plt.savefig('figures/wait_time_by_hour.png', dpi=300, bbox_inches='tight')
 plt.close()
 
+# INSIGHTS:
+# Average customer wait times are highest during the 8 AM and 9 AM hours, at approximately 6.44 minutes and 6.18 minutes, respectively.
+# These hours correspond with periods of peak customer demand identified in the hourly traffic analysis.
+# This suggests that hour of day may be a useful predictor of customer wait times.
+
+
 
 ### Plot 4 - Items Count vs. Wait Minutes
 
@@ -131,6 +147,11 @@ print(df.groupby('items_count')['wait_minutes'].mean())
 print("Number of Orders by Items Count:")
 print(df['items_count'].value_counts().sort_index())
 
+# INSIGHTS:
+# Average customer wait times generally increase as the number of items in an order increases.
+# Single-item orders have an average wait time of approximately 4.23 minutes, compared to 7.14 minutes for orders containing four items.
+# This suggests that items_count may be a useful predictor of customer wait times.
+
 
 
 ### Plot 5 - Payment Type vs. Wait Minutes
@@ -152,6 +173,11 @@ plt.close()
 print("Average Wait Time by Payment Type:")
 print(df.groupby('payment_type')['wait_minutes'].mean())
 
+# INSIGHTS:
+# Average customer wait times are relatively consistent across the different payment methods.
+# Average wait times range from approximately 4.93 to 5.03 minutes, representing a difference of approximately six seconds.
+# Payment type exhibits a weaker apparent relationship with customer wait times than hour of day or items_count.
+# Based on these exploratory findings, payment_type was excluded from the initial predictive model.
 
 print("Exploratory data analysis complete.")
 print("All five figures saved to the figures directory.")
